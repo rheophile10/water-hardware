@@ -1,0 +1,22 @@
+# PUBLIC REPO — publish ONLY the app UI source. Everything else is private:
+# scraping/matching pipelines (*.py), raw data (*.sqlite/*.csv/*.db/*.json),
+# strategy & how-to docs (*.md), the dashboard, migrations, secrets, build output.
+
+# Whitelist approach: ignore everything at the repo root...
+/*
+# ...except the app source and this file.
+!/.gitignore
+!/app/
+
+# Within app/, keep tests, config, build output, deps and the seed private.
+app/tests/
+app/playwright.config.ts
+app/node_modules/
+app/dist/
+app/public/seed.js
+app/test-results/
+app/playwright-report/
+
+# (Root secrets/data are already covered by the /* rule above; these are just explicit.)
+seed-passphrase.txt
+.env
