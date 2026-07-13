@@ -9,11 +9,13 @@ import { suppliersScreen } from "./screens/suppliers";
 import { supplierDetailScreen } from "./screens/supplierDetail";
 import { productScreen } from "./screens/product";
 import { matchDetailScreen } from "./screens/matchDetail";
+import { analyticsScreen } from "./screens/analytics";
 
 type Screen = (outlet: HTMLElement, params: Record<string, string>) => void;
 const ROUTES: { pattern: string; fn: Screen }[] = [
   { pattern: "/catalogue", fn: catalogueScreen },
   { pattern: "/suppliers", fn: suppliersScreen },
+  { pattern: "/analytics", fn: analyticsScreen },
   { pattern: "/supplier/:id", fn: supplierDetailScreen },
   { pattern: "/product/:id", fn: productScreen },
   { pattern: "/match/:id", fn: matchDetailScreen },
@@ -21,6 +23,7 @@ const ROUTES: { pattern: string; fn: Screen }[] = [
 const NAV = [
   ["#/catalogue", "Catalogue"],
   ["#/suppliers", "Suppliers"],
+  ["#/analytics", "Analytics"],
 ];
 
 function matchRoute(path: string) {

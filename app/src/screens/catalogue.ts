@@ -47,7 +47,7 @@ function buildWhere(s: FilterState, excludeAttr = -1): { sql: string; args: any[
   if (s.source) { cond.push("source_id=?"); args.push(s.source); }
   if (s.brand) { cond.push("brand=?"); args.push(s.brand); }
   if (s.search.trim()) { cond.push("(name LIKE ?1 OR manufacturer_item LIKE ?1 OR upc LIKE ?1)"); args.push("%" + s.search.trim() + "%"); }
-  const link = "SELECT 1 FROM link_match m WHERE m.left_product_id=product.product_id OR m.right_product_id=product.product_id";
+  const link = "SELECT 1 FROM link_match m WHERE (m.left_product_id=product.product_id OR m.right_product_id=product.product_id)";
   if (s.match === "matched") cond.push(`EXISTS(${link})`);
   else if (s.match === "approved") cond.push(`EXISTS(${link} AND m.status='authorized')`);
   else if (s.match === "unmatched") cond.push(`NOT EXISTS(${link})`);

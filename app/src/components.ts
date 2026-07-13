@@ -22,13 +22,13 @@ function attrMap(p: any): { order: string[]; map: Record<string, string> } {
   return { order, map };
 }
 
-export function candidateCompare(refId: string, onChange?: () => void): HTMLElement {
+export function candidateCompare(refId: string, statuses: string[], onChange?: () => void): HTMLElement {
   const wrap = h("div", { class: "cmp-wrap" });
   function draw() {
     const ref = one("SELECT * FROM product WHERE product_id=?", [refId]);
-    const cands = candidatesFor(refId);
+    const cands = candidatesFor(refId).filter((c) => statuses.includes(c.status));
     wrap.innerHTML = "";
-    if (!ref) return;
+    if (!ref || !cands.length) return;
     const cols = [{ p: ref, cand: null as any },
       ...cands.map((c) => ({ p: one("SELECT * FROM product WHERE product_id=?", [c.right_product_id]), cand: c }))];
     const maps = cols.map((c) => attrMap(c.p));

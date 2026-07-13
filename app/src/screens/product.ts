@@ -1,7 +1,7 @@
 // Product page — core detail, attributes, and the 1:many candidate matches.
 import { one } from "../db";
 import { h, badge } from "../ui";
-import { primaryImage, matchesInto } from "../queries";
+import { primaryImage, matchesInto, candidatesFor } from "../queries";
 import { candidateCompare } from "../components";
 
 const FIELDS: [string, string][] = [
@@ -30,16 +30,21 @@ export function productScreen(outlet: HTMLElement, params: Record<string, string
   const attrRows = attrs(p.attributes_json).map(([k, v]) =>
     h("div", { class: "kv" }, h("span", { class: "k" }, k), h("span", { class: "v" }, v)));
 
-  // matches section — for a reference product, only when there's something to review
+  // matches — split into Approved / Possible / Rejected; only render non-empty sections
   let matchSection: HTMLElement | null = null;
   if (isRef) {
-    // show while anything is still actionable/decided (proposed or authorized), not just proposed
-    const active = one("SELECT COUNT(*) n FROM link_match WHERE left_product_id=? AND status IN ('proposed','authorized')", [p.product_id]).n;
-    if (active > 0) {
-      matchSection = h("div", {},
-        h("h2", {}, "Candidate matches ", h("span", { class: "sub" }, "— this product's attributes on the left; candidates joined on the same rows, best confidence first")),
-        candidateCompare(p.product_id, () => productScreen(clear(outlet), params)));
-    }
+    const cands = candidatesFor(p.product_id);
+    const has = (st: string) => cands.some((c) => c.status === st);
+    const rerender = () => productScreen(clear(outlet), params);
+    const parts: HTMLElement[] = [];
+    if (has("authorized")) parts.push(
+      h("h2", {}, "Approved matches"), candidateCompare(p.product_id, ["authorized"], rerender));
+    if (has("proposed")) parts.push(
+      h("h2", {}, "Possible matches ", h("span", { class: "sub" }, "— best confidence first; approve or reject each")),
+      candidateCompare(p.product_id, ["proposed"], rerender));
+    if (has("rejected")) parts.push(
+      h("h2", { class: "mut" }, "Rejected matches"), candidateCompare(p.product_id, ["rejected"], rerender));
+    if (parts.length) matchSection = h("div", {}, ...parts);
   } else {
     const into = matchesInto(p.product_id);
     matchSection = h("div", {},

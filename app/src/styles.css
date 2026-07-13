@@ -133,6 +133,16 @@ table.grid tbody tr:hover{background:color-mix(in srgb,var(--blue) 5%,transparen
 table.cmp .cmp-sep td{background:color-mix(in srgb,var(--muted) 10%,transparent);font-weight:600;color:var(--text-secondary)}
 table.cmp .strong{font-weight:650}
 @media(max-width:760px){.filtercols{grid-template-columns:1fr}}
+/* analytics */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+.card.wide{grid-column:1/-1}
+.cap{color:var(--text-secondary);font-size:12px;margin:-4px 0 12px}
+.hbar{display:grid;grid-template-columns:150px 1fr 46px;gap:10px;align-items:center;margin:6px 0;font-size:12.5px}
+.hbar-label{color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbar-track{height:16px;background:var(--grid);border-radius:5px;overflow:hidden}
+.hbar-fill{height:100%;border-radius:5px;transition:width .2s}
+.hbar-val{text-align:right;font-variant-numeric:tabular-nums;color:var(--text-secondary)}
+@media(max-width:760px){.cards{grid-template-columns:1fr}}
 /* ------- mobile ------- */
 @media(max-width:680px){
   .topnav{flex-wrap:wrap;gap:8px 10px;padding:8px 12px}
